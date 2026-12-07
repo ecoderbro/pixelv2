@@ -1,0 +1,27 @@
+{
+  "name": "pixelpress",
+  "version": "1.0.0",
+  "description": "Offline image resizer, converter and watermarker",
+  "main": "main.js",
+  "author": "PixelPress",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:linux": "electron-builder --linux --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.personal.pixelpress",
+    "productName": "PixelPress",
+    "files": ["main.js", "app/**/*"],
+    "win": { "target": ["nsis", "portable"] },
+    "mac": { "target": ["dmg"], "category": "public.app-category.graphics-design" },
+    "linux": { "target": ["AppImage"], "category": "Graphics" }
+  }
+}
